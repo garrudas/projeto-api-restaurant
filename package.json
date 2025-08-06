@@ -1,0 +1,9 @@
+{
+  "name": "projeto-api-restaurant",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {},
+  "author": "Gustavo Arruda",
+  "license": "ISC",
+  "description": "API para gerenciar pedidos das mesas de um restaurante."
+}
