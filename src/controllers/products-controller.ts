@@ -1,6 +1,6 @@
 import { Request, Response, NextFunction } from "express"
 import { z } from "Zod"
-import { AppError } from "@/utils/AppError"
+import { knex } from "@/database/knex"
 
 class ProductsController {
     async index(request: Request, response: Response, next: NextFunction) {
@@ -20,7 +20,9 @@ class ProductsController {
 
             const { name, price } = bodySchema.parse(request.body)
 
-            return response.status(201).json({ name, price })
+            await knex<ProductRepository>("products").insert({ name, price })
+
+            return response.status(201).json()
         } catch (error) {
             next(error)
         }
