@@ -1,4 +1,5 @@
 import { Request, Response, NextFunction } from "express"
+import { z } from "Zod"
 import { AppError } from "@/utils/AppError"
 
 class ProductsController {
@@ -9,6 +10,22 @@ class ProductsController {
             next(error)
         }
     }
+
+    async create(request: Request, response: Response, next: NextFunction) {
+        try {
+            const bodySchema = z.object({
+                name: z.string().trim().min(6),
+                price: z.number().gt(0, { message: "value must be greater than 0" })
+            })
+
+            const { name, price } = bodySchema.parse(request.body)
+
+            return response.status(201).json({ name, price })
+        } catch (error) {
+            next(error)
+        }
+    }
+
 }
 
 export { ProductsController }
