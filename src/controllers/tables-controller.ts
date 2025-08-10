@@ -1,7 +1,5 @@
 import { Request, Response, NextFunction } from "express"
-import { z } from "Zod"
 import { knex } from "@/database/knex"
-import { AppError } from "@/utils/AppError"
 
 class TablesController {
     async index(request: Request, response: Response, next: NextFunction) {
@@ -16,9 +14,6 @@ class TablesController {
             next(error)
         }
     }
-
-
-
 }
 
 export { TablesController }
